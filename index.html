@@ -1,0 +1,680 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tríptico Digital - Taxonomías de Sistemas: Jordan, Beer y Checkland</title>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --psm-blue: #1a3a6e;
+            --psm-light-blue: #2c5aa0;
+            --psm-gold: #c9a84c;
+            --text-dark: #1a1a2e;
+            --text-gray: #4a4a5a;
+            --bg-light: #f8f9fa;
+            --border-light: #e0e0e0;
+            --jordan-color: #1a3a6e;
+            --beer-color: #2c5aa0;
+            --checkland-color: #4a7c59;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Roboto', sans-serif;
+            color: var(--text-dark);
+            background: #f0f0f0;
+            line-height: 1.6;
+            font-size: 10pt;
+        }
+
+        .page {
+            width: 297mm;
+            min-height: 210mm;
+            padding: 12mm 15mm;
+            margin: 10px auto;
+            background: white;
+            page-break-after: always;
+            position: relative;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .page:last-child {
+            page-break-after: auto;
+        }
+
+        /* ===== PORTADA / CARA EXTERNA DEL TRIPTICO ===== */
+        .portada-page {
+            background: linear-gradient(135deg, #1a3a6e 0%, #2c5aa0 100%);
+            color: white;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+        }
+
+        .portada-logo {
+            width: 100px;
+            height: 100px;
+            background: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 20px;
+            padding: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+        }
+
+        .portada-logo svg {
+            width: 100%;
+            height: 100%;
+        }
+
+        .portada-header {
+            font-size: 9pt;
+            font-weight: 300;
+            line-height: 1.7;
+            margin-bottom: 20px;
+            opacity: 0.95;
+        }
+
+        .portada-linea {
+            width: 60px;
+            height: 3px;
+            background: var(--psm-gold);
+            margin: 12px auto;
+            border-radius: 2px;
+        }
+
+        .portada-titulo {
+            font-size: 22pt;
+            font-weight: 900;
+            margin: 15px 0;
+            text-shadow: 0 2px 10px rgba(0,0,0,0.3);
+            line-height: 1.2;
+        }
+
+        .portada-subtitulo {
+            font-size: 12pt;
+            font-weight: 400;
+            margin: 10px 0 20px 0;
+            opacity: 0.9;
+        }
+
+        .portada-temas {
+            font-size: 9pt;
+            font-weight: 300;
+            line-height: 1.8;
+            margin: 15px 0;
+            opacity: 0.9;
+            max-width: 80%;
+        }
+
+        .portada-datos {
+            font-size: 8pt;
+            font-weight: 300;
+            line-height: 1.7;
+            margin-top: 25px;
+            opacity: 0.85;
+        }
+
+        .portada-datos strong {
+            font-weight: 500;
+        }
+
+        /* ===== LAYOUT DE TRIPTICO (3 COLUMNAS) ===== */
+        .triptico-layout {
+            display: flex;
+            gap: 15px;
+            height: 100%;
+        }
+
+        .triptico-col {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .triptico-col-center {
+            border-left: 2px solid var(--border-light);
+            border-right: 2px solid var(--border-light);
+            padding: 0 15px;
+        }
+
+        /* ===== HEADERS DE SECCION ===== */
+        .section-header {
+            background: var(--psm-blue);
+            color: white;
+            padding: 8px 12px;
+            border-radius: 6px;
+            text-align: center;
+            margin-bottom: 5px;
+        }
+
+        .section-header h2 {
+            font-size: 11pt;
+            margin: 0;
+            font-weight: 700;
+        }
+
+        .section-header p {
+            font-size: 8pt;
+            margin: 3px 0 0 0;
+            opacity: 0.9;
+        }
+
+        .section-header.jordan { background: var(--jordan-color); }
+        .section-header.beer { background: var(--beer-color); }
+        .section-header.checkland { background: var(--checkland-color); }
+
+        /* ===== CARDS ===== */
+        .card {
+            background: var(--bg-light);
+            border-left: 3px solid var(--psm-blue);
+            padding: 10px 12px;
+            border-radius: 0 6px 6px 0;
+            flex: 1;
+        }
+
+        .card h3 {
+            font-size: 9pt;
+            color: var(--psm-blue);
+            margin: 0 0 6px 0;
+            font-weight: 700;
+            border-bottom: 1px solid var(--border-light);
+            padding-bottom: 4px;
+        }
+
+        .card p, .card li {
+            font-size: 8pt;
+            line-height: 1.5;
+            margin-bottom: 4px;
+            color: var(--text-gray);
+        }
+
+        .card ul {
+            list-style: none;
+            padding-left: 0;
+            margin: 0;
+        }
+
+        .card ul li {
+            position: relative;
+            padding-left: 14px;
+            margin-bottom: 3px;
+        }
+
+        .card ul li::before {
+            content: "▸";
+            position: absolute;
+            left: 0;
+            color: var(--psm-light-blue);
+            font-size: 0.8em;
+        }
+
+        .card.jordan { border-left-color: var(--jordan-color); }
+        .card.jordan h3 { color: var(--jordan-color); }
+        .card.beer { border-left-color: var(--beer-color); }
+        .card.beer h3 { color: var(--beer-color); }
+        .card.checkland { border-left-color: var(--checkland-color); }
+        .card.checkland h3 { color: var(--checkland-color); }
+
+        /* ===== DEFINICION DESTACADA ===== */
+        .definicion-box {
+            background: linear-gradient(135deg, var(--psm-blue), var(--psm-light-blue));
+            color: white;
+            padding: 12px 15px;
+            border-radius: 8px;
+            margin-bottom: 10px;
+        }
+
+        .definicion-box h4 {
+            color: white;
+            margin: 0 0 6px 0;
+            font-size: 9pt;
+        }
+
+        .definicion-box p {
+            color: white;
+            margin: 0;
+            font-size: 8pt;
+            line-height: 1.5;
+            opacity: 0.95;
+        }
+
+        .definicion-box.jordan {
+            background: linear-gradient(135deg, #1a3a6e, #2c5aa0);
+        }
+
+        .definicion-box.beer {
+            background: linear-gradient(135deg, #2c5aa0, #4a7c9f);
+        }
+
+        .definicion-box.checkland {
+            background: linear-gradient(135deg, #2d5a3d, #4a7c59);
+        }
+
+        /* ===== IMAGEN / ICONO ===== */
+        .icon-box {
+            text-align: center;
+            padding: 8px;
+            font-size: 28pt;
+            margin-bottom: 5px;
+        }
+
+        /* ===== TABLA MINI ===== */
+        .mini-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 7.5pt;
+            margin-top: 6px;
+        }
+
+        .mini-table th {
+            background: var(--psm-blue);
+            color: white;
+            padding: 4px 6px;
+            text-align: left;
+            font-size: 7pt;
+        }
+
+        .mini-table td {
+            padding: 4px 6px;
+            border-bottom: 1px solid var(--border-light);
+            vertical-align: top;
+        }
+
+        .mini-table tr:nth-child(even) {
+            background: #f0f4f8;
+        }
+
+        /* ===== EJEMPLO BOX ===== */
+        .ejemplo-box {
+            background: #fffdf5;
+            border: 1px dashed var(--psm-gold);
+            border-radius: 6px;
+            padding: 8px 10px;
+            margin-top: 6px;
+        }
+
+        .ejemplo-box .label {
+            font-size: 7pt;
+            font-weight: 700;
+            color: var(--psm-gold);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 4px;
+        }
+
+        .ejemplo-box p {
+            font-size: 7.5pt;
+            margin: 0;
+            line-height: 1.4;
+        }
+
+        /* ===== FOOTER ===== */
+        .footer-info {
+            position: absolute;
+            bottom: 8mm;
+            left: 15mm;
+            right: 15mm;
+            font-size: 7pt;
+            color: var(--text-gray);
+            text-align: center;
+            border-top: 1px solid var(--border-light);
+            padding-top: 6px;
+        }
+
+        /* ===== CONTRAPORTADA ===== */
+        .contraportada {
+            background: linear-gradient(135deg, #1a3a6e 0%, #2c5aa0 100%);
+            color: white;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+        }
+
+        .contraportada h2 {
+            font-size: 16pt;
+            margin-bottom: 15px;
+        }
+
+        .contraportada .resumen-box {
+            background: rgba(255,255,255,0.1);
+            border-radius: 10px;
+            padding: 15px 20px;
+            margin: 10px 0;
+            max-width: 85%;
+            backdrop-filter: blur(5px);
+        }
+
+        .contraportada .resumen-box h3 {
+            font-size: 10pt;
+            color: var(--psm-gold);
+            margin: 0 0 8px 0;
+        }
+
+        .contraportada .resumen-box p {
+            font-size: 8.5pt;
+            line-height: 1.6;
+            margin: 0;
+            opacity: 0.9;
+        }
+
+        .contraportada .referencias {
+            font-size: 7.5pt;
+            line-height: 1.6;
+            margin-top: 20px;
+            max-width: 80%;
+            opacity: 0.85;
+        }
+
+        .contraportada .referencias p {
+            margin-bottom: 4px;
+        }
+
+        /* ===== PRINT ===== */
+        @media print {
+            .page {
+                width: 100%;
+                margin: 0;
+                box-shadow: none;
+            }
+            body {
+                -webkit-print-color-adjust: exact;
+                print-color-adjust: exact;
+            }
+        }
+
+        @page {
+            size: A4 landscape;
+            margin: 0;
+        }
+    </style>
+<base target="_blank">
+</head>
+<body>
+
+    <!-- ==================== PÁGINA 1: PORTADA (CARA EXTERNA IZQUIERDA) ==================== -->
+    <div class="page portada-page">
+        <div class="portada-logo">
+            <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+                <rect x="20" y="20" width="160" height="160" fill="none" stroke="#1a3a6e" stroke-width="4"/>
+                <rect x="35" y="35" width="130" height="130" fill="none" stroke="#1a3a6e" stroke-width="3"/>
+                <rect x="50" y="50" width="100" height="100" fill="none" stroke="#1a3a6e" stroke-width="2"/>
+                <rect x="65" y="65" width="70" height="70" fill="none" stroke="#1a3a6e" stroke-width="2"/>
+                <rect x="80" y="80" width="40" height="40" fill="none" stroke="#1a3a6e" stroke-width="2"/>
+                <polygon points="20,180 100,100 180,20" fill="none" stroke="#1a3a6e" stroke-width="2"/>
+                <text x="100" y="145" text-anchor="middle" font-family="Arial" font-size="14" font-weight="bold" fill="#1a3a6e">PSM</text>
+            </svg>
+        </div>
+
+        <div class="portada-header">
+            República Bolivariana de Venezuela<br>
+            Ministerio del Poder Popular para la Educación Universitaria, Ciencia y Tecnología<br>
+            Instituto Universitario Politécnico "Santiago Mariño"<br>
+            Extensión Puerto Ordaz
+        </div>
+
+        <div class="portada-linea"></div>
+
+        <div class="portada-titulo">
+            Tríptico Digital
+        </div>
+
+        <p class="portada-subtitulo">
+            Unidad II: Conocer la Ley de la Variedad Requerida<br>
+            Taxonomías de Sistemas
+        </p>
+
+        <div class="portada-linea"></div>
+
+        <div class="portada-temas">
+            <strong>Taxonomía de Jordan</strong> | <strong>Taxonomía de Beer</strong> | <strong>Taxonomía de Checkland</strong><br>
+            Métodos, Abordajes y Aplicaciones
+        </div>
+
+        <div class="portada-datos">
+            <strong>Docente:</strong> MSc. Ing. Luis Alejandro Dugarte Altuve<br>
+            <strong>Estudiante:</strong> Thomas Mujica<br>
+            <strong>C.I:</strong> 30.102.703<br>
+            <strong>Carrera:</strong> Ingeniería en Sistemas<br>
+            <strong>Unidad Curricular:</strong> Introducción a la Ingeniería de Sistemas<br>
+            Puerto Ordaz, 17 de Junio de 2026
+        </div>
+    </div>
+
+    <!-- ==================== PÁGINA 2: CONTENIDO INTERIOR (3 COLUMNAS) ==================== -->
+    <div class="page">
+        <div class="triptico-layout">
+
+            <!-- ===== COLUMNA 1: TAXONOMÍA DE JORDAN ===== -->
+            <div class="triptico-col">
+                <div class="section-header jordan">
+                    <h2>Taxonomía de Jordan</h2>
+                    <p>Clasificación de sistemas por su naturaleza</p>
+                </div>
+
+                <div class="icon-box">🔬</div>
+
+                <div class="definicion-box jordan">
+                    <h4>¿Qué es?</h4>
+                    <p>Jordan propone una taxonomía que clasifica los sistemas según su naturaleza y comportamiento, distinguiendo entre sistemas naturales, artificiales y mixtos, analizando sus propiedades emergentes y niveles de organización.</p>
+                </div>
+
+                <div class="card jordan">
+                    <h3>Métodos</h3>
+                    <ul>
+                        <li><strong>Análisis estructural:</strong> Descomposición del sistema en sus componentes fundamentales para identificar relaciones jerárquicas.</li>
+                        <li><strong>Análisis funcional:</strong> Estudio de las funciones que cada componente desempeña dentro del sistema total.</li>
+                        <li><strong>Clasificación morfológica:</strong> Organización de sistemas según su forma, estructura y patrones de comportamiento observable.</li>
+                        <li><strong>Análisis de propiedades emergentes:</strong> Identificación de características que surgen de la interacción de partes y no son reducibles a ellas.</li>
+                        <li><strong>Comparación taxonómica:</strong> Establecimiento de analogías y diferencias entre sistemas de distinta naturaleza.</li>
+                    </ul>
+                </div>
+
+                <div class="card jordan">
+                    <h3>Abordaje</h3>
+                    <ul>
+                        <li><strong>Perspectiva holística:</strong> El sistema se estudia como un todo integrado, no como una suma de partes aisladas.</li>
+                        <li><strong>Jerarquización:</strong> Los sistemas se organizan en niveles de complejidad creciente, desde lo simple hasta lo complejo.</li>
+                        <li><strong>Interdisciplinariedad:</strong> Aplica principios de biología, física y química para comprender sistemas de diversas naturalezas.</li>
+                        <li><strong>Enfoque evolutivo:</strong> Considera el desarrollo y transformación de los sistemas a lo largo del tiempo.</li>
+                        <li><strong>Observación empírica:</strong> Se basa en la evidencia observable y medible de los fenómenos sistémicos.</li>
+                    </ul>
+                </div>
+
+                <div class="card jordan">
+                    <h3>Aplicación</h3>
+                    <ul>
+                        <li><strong>Biología:</strong> Clasificación de ecosistemas, cadenas tróficas y organización de la materia viva.</li>
+                        <li><strong>Ecología:</strong> Análisis de interacciones entre especies y su entorno en biosistemas complejos.</li>
+                        <li><strong>Organización industrial:</strong> Diseño de estructuras organizacionales basadas en principios naturales de autoorganización.</li>
+                        <li><strong>Ingeniería:</strong> Desarrollo de sistemas biomiméticos que imitan soluciones de la naturaleza.</li>
+                        <li><strong>Educación:</strong> Diseño de currículos que respetan niveles de complejidad cognitiva creciente.</li>
+                    </ul>
+                </div>
+
+                <div class="ejemplo-box">
+                    <div class="label">Ejemplo práctico</div>
+                    <p>Clasificar un ecosistema amazónico: productores (plantas), consumidores (animales), descomponedores (hongos/bacterias) y sus interacciones energéticas, aplicando la jerarquización de Jordan.</p>
+                </div>
+            </div>
+
+            <!-- ===== COLUMNA 2: TAXONOMÍA DE BEER ===== -->
+            <div class="triptico-col triptico-col-center">
+                <div class="section-header beer">
+                    <h2>Taxonomía de Beer</h2>
+                    <p>Sistemas Viables y Cibernética</p>
+                </div>
+
+                <div class="icon-box">⚙️</div>
+
+                <div class="definicion-box beer">
+                    <h4>¿Qué es?</h4>
+                    <p>Stafford Beer (1926-2002) define un sistema viable como aquel capaz de adaptarse al medio en cambio. Propone una taxonomía basada en la cibernética, centrada en la autoorganización, autocontrol y autonomía como condiciones de viabilidad.</p>
+                </div>
+
+                <div class="card beer">
+                    <h3>Métodos</h3>
+                    <ul>
+                        <li><strong>Viable System Model (VSM):</strong> Modelo de cinco niveles que representa las funciones esenciales de cualquier sistema viable: implementación, coordinación, control, inteligencia y gobernanza.</li>
+                        <li><strong>Análisis de variedad:</strong> Aplicación de la Ley de la Variedad Requerida de Ashby para equilibrar la complejidad interna con la del entorno.</li>
+                        <li><strong>Transducción:</strong> Conversión de información entre subsistemas para mantener coherencia en la comunicación organizacional.</li>
+                        <li><strong>Atenuación y amplificación:</strong> Técnicas para reducir o aumentar la variedad de información según la capacidad de procesamiento de cada nivel.</li>
+                        <li><strong>Recursividad:</strong> Análisis de sistemas viables contenidos dentro de otros sistemas viables (supersistemas).</li>
+                    </ul>
+                </div>
+
+                <div class="card beer">
+                    <h3>Abordaje</h3>
+                    <ul>
+                        <li><strong>Cibernética organizacional:</strong> Aplica principios de control y comunicación en animales y máquinas a las organizaciones humanas.</li>
+                        <li><strong>Enfoque sistémico-viable:</strong> Todo sistema debe mantener su identidad mientras se adapta al entorno cambiante.</li>
+                        <li><strong>Principio de recursividad:</strong> Cada sistema viable está contenido en un supersistema viable, formando una jerarquía recursiva.</li>
+                        <li><strong>Homeostasis organizacional:</strong> El sistema mantiene variables clave dentro de límites de normalidad mediante retroalimentación.</li>
+                        <li><strong>Equilibrio dinámico:</strong> Busca el balance entre estabilidad interna y adaptación externa sin perder viabilidad.</li>
+                    </ul>
+                </div>
+
+                <div class="card beer">
+                    <h3>Aplicación</h3>
+                    <ul>
+                        <li><strong>Gestión empresarial:</strong> Diagnóstico y rediseño de estructuras organizacionales para mejorar viabilidad y adaptabilidad.</li>
+                        <li><strong>Sector público:</strong> Reorganización de ministerios y agencias gubernamentales para mayor eficiencia sistémica.</li>
+                        <li><strong>PyMES:</strong> Implementación de modelos de gestión que permitan crecimiento sostenible en entornos competitivos.</li>
+                        <li><strong>Instituciones educativas:</strong> Diseño de estructuras académicas que equilibren autonomía de facultades con control institucional.</li>
+                        <li><strong>Proyectos de ingeniería:</strong> Gestión de equipos multidisciplinarios con niveles claros de coordinación y toma de decisiones.</li>
+                    </ul>
+                </div>
+
+                <div class="ejemplo-box">
+                    <div class="label">Ejemplo práctico</div>
+                    <p>Aplicar el VSM a una empresa manufacturera: Sistema 1 (líneas de producción), Sistema 2 (coordinación de turnos), Sistema 3 (control de calidad), Sistema 4 (inteligencia de mercado) y Sistema 5 (dirección estratégica).</p>
+                </div>
+            </div>
+
+            <!-- ===== COLUMNA 3: TAXONOMÍA DE CHECKLAND ===== -->
+            <div class="triptico-col">
+                <div class="section-header checkland">
+                    <h2>Taxonomía de Checkland</h2>
+                    <p>Sistemas Blandos (SSM)</p>
+                </div>
+
+                <div class="icon-box">🌐</div>
+
+                <div class="definicion-box checkland">
+                    <h4>¿Qué es?</h4>
+                    <p>Peter Checkland desarrolló la Metodología de Sistemas Blandos (SSM) para abordar problemas complejos donde no existe consenso sobre la definición del problema, con alto componente social, político y humano.</p>
+                </div>
+
+                <div class="card checkland">
+                    <h3>Métodos</h3>
+                    <ul>
+                        <li><strong>Gráficas enriquecidas (Rich Pictures):</strong> Representaciones visuales que capturan la situación problemática, incluyendo estructura, flujos, conflictos y componentes humanos.</li>
+                        <li><strong>Definiciones de fondo (Root Definitions):</strong> Formulación de oraciones que definen el sistema relevante usando el mnemónico CATWOE: Clientes, Actores, Proceso, Weltanschauung, Dueño, Restricciones.</li>
+                        <li><strong>Modelos conceptuales:</strong> Construcción de modelos formales de actividad humana basados en las definiciones de fondo.</li>
+                        <li><strong>Comparación modelo-realidad:</strong> Contraste entre los modelos conceptuales y la situación real para identificar desviaciones.</li>
+                        <li><strong>Debate estructurado:</strong> Discusión entre stakeholders para alcanzar consenso sobre cambios deseables y factibles.</li>
+                    </ul>
+                </div>
+
+                <div class="card checkland">
+                    <h3>Abordaje</h3>
+                    <ul>
+                        <li><strong>Perspectiva interpretativa:</strong> No asume que el problema es un "sistema" dado, sino que el proceso de indagación puede organizarse como un sistema de aprendizaje.</li>
+                        <li><strong>Pluralismo de visiones:</strong> Reconoce que diferentes actores tienen visiones del mundo (Weltanschauung) igualmente válidas y distintas.</li>
+                        <li><strong>Aprendizaje organizacional:</strong> El objetivo no es "resolver" el problema, sino fomentar el aprendizaje mutuo entre los involucrados.</li>
+                        <li><strong>Iteratividad:</strong> El proceso no es lineal; requiere múltiples ciclos de refinamiento entre las etapas.</li>
+                        <li><strong>Intervención reflexiva:</strong> El analista no es un experto externo, sino un facilitador que participa activamente en la situación.</li>
+                    </ul>
+                </div>
+
+                <div class="card checkland">
+                    <h3>Aplicación</h3>
+                    <ul>
+                        <li><strong>Políticas públicas:</strong> Diseño de estrategias de salud, educación o vivienda donde existen múltiples stakeholders con intereses divergentes.</li>
+                        <li><strong>Desarrollo urbano:</strong> Planificación de ciudades que equilibren intereses de comunidades, empresas y gobierno.</li>
+                        <li><strong>Gestión ambiental:</strong> Resolución de conflictos de uso de recursos naturales entre grupos con visiones diferentes.</li>
+                        <li><strong>Reingeniería de procesos:</strong> Rediseño de procesos organizacionales donde la resistencia al cambio es un factor clave.</li>
+                        <li><strong>Desarrollo de software:</strong> Análisis de requerimientos en proyectos donde los usuarios finales tienen necesidades no bien definidas.</li>
+                    </ul>
+                </div>
+
+                <div class="ejemplo-box">
+                    <div class="label">Ejemplo práctico</div>
+                    <p>Mejorar servicios de salud mental: Rich Picture muestra pacientes, familias, médicos, aseguradoras y políticos. CATWOE identifica que cada grupo define "mejora" diferente. El debate estructurado revela cambios factibles.</p>
+                </div>
+            </div>
+
+        </div>
+
+        <div class="footer-info">
+            Thomas Mujica | C.I: 30.102.703 | Ingeniería en Sistemas | Introducción a la Ingeniería de Sistemas | Politécnico Santiago Mariño - Extensión Puerto Ordaz
+        </div>
+    </div>
+
+    <!-- ==================== PÁGINA 3: CONTRAPORTADA (CARA EXTERNA DERECHA) ==================== -->
+    <div class="page contraportada">
+        <div class="portada-logo" style="margin-bottom: 15px;">
+            <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+                <rect x="20" y="20" width="160" height="160" fill="none" stroke="#1a3a6e" stroke-width="4"/>
+                <rect x="35" y="35" width="130" height="130" fill="none" stroke="#1a3a6e" stroke-width="3"/>
+                <rect x="50" y="50" width="100" height="100" fill="none" stroke="#1a3a6e" stroke-width="2"/>
+                <rect x="65" y="65" width="70" height="70" fill="none" stroke="#1a3a6e" stroke-width="2"/>
+                <rect x="80" y="80" width="40" height="40" fill="none" stroke="#1a3a6e" stroke-width="2"/>
+                <polygon points="20,180 100,100 180,20" fill="none" stroke="#1a3a6e" stroke-width="2"/>
+                <text x="100" y="145" text-anchor="middle" font-family="Arial" font-size="14" font-weight="bold" fill="#1a3a6e">PSM</text>
+            </svg>
+        </div>
+
+        <h2>Comparación de las Taxonomías</h2>
+
+        <div class="resumen-box">
+            <h3>Jordan: Sistemas Naturales y Artificiales</h3>
+            <p>Clasifica por <strong>naturaleza y estructura</strong>. Ideal para problemas donde la organización física y las propiedades emergentes son clave. Enfoque <strong>descriptivo y clasificatorio</strong>.</p>
+        </div>
+
+        <div class="resumen-box">
+            <h3>Beer: Sistemas Viables y Cibernética</h3>
+            <p>Clasifica por <strong>viabilidad y control</strong>. Ideal para organizaciones que necesitan adaptarse y sobrevivir en entornos cambiantes. Enfoque <strong>normativo y predictivo</strong>.</p>
+        </div>
+
+        <div class="resumen-box">
+            <h3>Checkland: Sistemas Blandos y Humanos</h3>
+            <p>Aborda <strong>situaciones problemáticas complejas</strong> con alto componente social. Ideal cuando no hay consenso sobre el problema. Enfoque <strong>interpretativo y participativo</strong>.</p>
+        </div>
+
+        <div class="portada-linea" style="margin: 15px auto;"></div>
+
+        <div class="referencias">
+            <p style="font-weight: 700; color: var(--psm-gold); margin-bottom: 8px;">Referencias Bibliográficas</p>
+            <p>Beer, S. (1985). <em>Diagnosing the System for Organizations</em>. John Wiley & Sons.</p>
+            <p>Checkland, P. (1981). <em>Systems Thinking, Systems Practice</em>. John Wiley & Sons.</p>
+            <p>Checkland, P., & Scholes, J. (1990). <em>Soft Systems Methodology in Action</em>. John Wiley & Sons.</p>
+            <p>Espejo, R. (1993). <em>El Modelo de Sistemas Viables</em>. Universidad de los Andes.</p>
+            <p>Jordan, N. (1968). <em>Themes in Speculative Psychology</em>. Tavistock Publications.</p>
+            <p>Espejo, R., & Reyes, A. (2011). <em>Organizational Systems: Managing Complexity with the Viable System Model</em>. Springer.</p>
+        </div>
+
+        <div class="portada-datos" style="margin-top: 20px; font-size: 7.5pt;">
+            <strong>Docente:</strong> MSc. Ing. Luis Alejandro Dugarte Altuve | 
+            <strong>Estudiante:</strong> Thomas Mujica | 
+            <strong>C.I:</strong> 30.102.703 | 
+            <strong>Carrera:</strong> Ingeniería en Sistemas<br>
+            Puerto Ordaz, 17 de Junio de 2026
+        </div>
+    </div>
+
+</body>
+</html>
